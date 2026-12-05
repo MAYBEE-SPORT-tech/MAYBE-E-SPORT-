@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MAYBE E-SPORT</title>
+<link rel="icon" href="bg.jpg">
+<link href="https://fonts.googleapis.com/css2?family=Russo+One&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#030b1e;--line:#1e7bff;--glow:#38b6ff;--white:#f2f8ff;--mute:#a9c4ee;--gold:#ffd24a}
+*{box-sizing:border-box;margin:0}
+body{font-family:'Rajdhani',system-ui,sans-serif;font-weight:600;font-size:18px;color:var(--white);background:var(--bg) url(bg.jpg) center/cover fixed;min-height:100vh}
+body::before{content:"";position:fixed;inset:0;background:linear-gradient(rgba(3,11,30,.7),rgba(3,11,30,.82));z-index:-1}
+h1,h2,h3,.brand{font-family:'Russo One',Impact,sans-serif;font-weight:400;letter-spacing:.02em}
+button,input,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--glow);outline-offset:2px}
+.hide{display:none!important}
+@keyframes in{from{opacity:0;transform:translateY(10px) scale(.99)}to{opacity:1;transform:none}}
+/* liquid glass (ringan: blur kecil, hanya di panel utama) */
+.glass{background:linear-gradient(135deg,rgba(255,255,255,.16),rgba(255,255,255,.04) 55%,rgba(56,182,255,.08));backdrop-filter:blur(10px) saturate(150%);-webkit-backdrop-filter:blur(10px) saturate(150%);border:1px solid rgba(170,220,255,.35);box-shadow:inset 0 1px 0 rgba(255,255,255,.4),inset 0 -1px 0 rgba(56,182,255,.2),0 8px 28px rgba(0,15,70,.5),0 0 16px rgba(56,182,255,.22)}
+.soft{background:rgba(255,255,255,.07);border:1px solid rgba(170,220,255,.25);box-shadow:inset 0 1px 0 rgba(255,255,255,.18)}
+input,textarea{width:100%;background:rgba(3,14,45,.55);border:1px solid rgba(170,220,255,.35);border-radius:10px;padding:11px 13px;transition:border-color .2s,box-shadow .2s}
+input:focus,textarea:focus{border-color:var(--glow);outline:none;box-shadow:0 0 12px rgba(56,182,255,.7)}
+.btn{background:linear-gradient(135deg,#2a86ff,#4cc2ff);border:1px solid rgba(255,255,255,.5);border-radius:10px;padding:10px 20px;font-weight:700;cursor:pointer;color:#02112e;box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 0 14px rgba(56,182,255,.55);transition:transform .15s,filter .15s}
+.btn:hover{filter:brightness(1.12)}.btn:active{transform:scale(.97)}
+.btn.sm{padding:5px 12px;font-size:15px}.btn.red{background:linear-gradient(135deg,#ff5c6c,#ff9a8a)}
+.btn[disabled]{opacity:.4;cursor:not-allowed}
+/* login */
+#login{min-height:100vh;display:grid;place-items:center;padding:20px;animation:in .6s ease both;transition:opacity .35s,transform .35s}
+#login.out{opacity:0;transform:scale(.96)}
+.lbox{width:min(380px,100%);text-align:center;border-radius:22px;padding:28px 24px}
+.lbox img{width:140px;height:140px;border-radius:50%;object-fit:cover;border:3px solid rgba(255,255,255,.6);box-shadow:0 0 26px var(--glow)}
+.lbox h1{font-size:30px;margin:14px 0 4px;text-shadow:0 0 14px var(--glow)}
+.lbox p{color:var(--mute);margin-bottom:16px}
+#lerr{color:#ffa0a0;min-height:24px;margin-top:8px}
+.lbox .btn{width:100%;margin-top:12px}
+/* header */
+#app{animation:in .5s ease both}
+header{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:12px;padding:9px 16px;border-radius:0 0 18px 18px;border-top:0}
+.brand{font-size:22px;text-shadow:0 0 12px var(--glow)}
+.brand small{display:block;font-family:Rajdhani;font-size:13px;color:var(--mute)}
+header img{width:40px;height:40px;border-radius:50%;border:2px solid rgba(255,255,255,.6)}
+.clock{margin-left:auto;text-align:right;line-height:1.1}
+.clock b{font-family:'Russo One';font-weight:400;font-size:22px;color:var(--glow);text-shadow:0 0 10px var(--glow)}
+.clock span{display:block;font-size:13px;color:var(--mute)}
+.user{text-align:right;border-left:1px solid rgba(170,220,255,.35);padding-left:12px;line-height:1.15}
+.user b{display:block;font-size:19px}
+.user .role{font-size:13px;color:var(--gold)}
+.user button{background:none;border:0;color:var(--mute);cursor:pointer;text-decoration:underline;padding:0;font-size:14px}
+nav{display:flex;gap:7px;padding:14px 16px 12px;max-width:980px;margin:auto;overflow-x:auto;scrollbar-width:none}
+nav button{border-radius:20px;padding:8px 18px;cursor:pointer;white-space:nowrap;color:var(--mute);transition:all .25s}
+nav button[aria-selected=true]{color:#02112e;background:linear-gradient(135deg,#6fd0ff,#fff);box-shadow:0 0 16px rgba(56,182,255,.8)}
+main{max-width:980px;margin:auto;padding:0 16px 40px}
+section{border-radius:20px;padding:20px;min-height:300px;animation:in .35s ease both}
+h2{font-size:24px;margin-bottom:14px;text-shadow:0 0 10px var(--glow)}
+/* jadwal */
+.day{display:grid;grid-template-columns:110px 1fr;gap:6px 16px;padding:12px 14px;border-radius:14px;margin-bottom:10px}
+.day.today{border-color:var(--gold);box-shadow:0 0 16px rgba(255,210,74,.45)}
+.day h3{font-size:19px}.day .now{font-size:13px;color:var(--gold)}
+.tag{display:inline-block;font-size:14px;padding:1px 9px;border-radius:20px;margin-right:8px;color:#02112e}
+.FT{background:#38b6ff}.SCRIM{background:#fff}.CRG{background:var(--gold)}
+.row{padding:2px 0}.note{color:var(--mute);font-size:16px}
+.card{display:block;text-decoration:none;color:inherit;border-radius:14px;padding:18px;transition:box-shadow .2s,transform .2s}
+.card:hover{box-shadow:0 0 22px var(--glow);transform:translateY(-2px)}
+.card h3{font-size:20px;margin-bottom:6px}
+/* kalender */
+.calhead{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.calhead button{border-radius:10px;width:42px;height:38px;cursor:pointer}
+.grid{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}
+.grid .h{text-align:center;color:var(--mute);font-size:15px}
+.c{min-height:62px;border-radius:10px;padding:4px 6px;font-size:16px}
+.c.t{border-color:var(--gold);box-shadow:0 0 12px rgba(255,210,74,.5)}
+.c i{display:block;font-style:normal;line-height:1.3}
+.legend{margin-top:12px}
+/* status */
+.pcard{display:flex;gap:16px;align-items:center;margin-bottom:18px}
+.av{width:44px;height:44px;flex:none;border-radius:50%;display:grid;place-items:center;font-family:'Russo One';font-size:20px;background:linear-gradient(135deg,#2a86ff,#6fd0ff);color:#02112e;box-shadow:0 0 14px var(--glow)}
+.av.big{width:72px;height:72px;font-size:30px}
+.post{border-radius:16px;padding:14px;margin-top:12px}
+.ph{display:flex;gap:10px;align-items:center}.ph small{display:block;color:var(--mute);font-size:14px}
+.px{margin:10px 0;white-space:pre-wrap;word-break:break-word}
+.cm{border-left:3px solid var(--glow);padding:4px 10px;margin:6px 0;font-size:16px;word-break:break-word}
+.cm small{color:var(--mute)}
+.cf{display:flex;gap:8px;margin-top:8px}.cf input{padding:8px 11px}
+.x{background:none;border:0;color:#ff9a9a;cursor:pointer;font-size:14px;margin-left:auto}
+.cm .x{margin-left:8px}
+.urow{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;margin-top:8px}
+.urow b{flex:1}.badge{font-size:13px;color:var(--gold)}.ban{color:#ff9a9a}
+.addf{display:flex;gap:8px;margin-bottom:6px}
+#mode{font-size:14px;color:var(--gold);margin-bottom:10px}
+@media(max-width:600px){.day{grid-template-columns:1fr}.brand small,.clock span{display:none}.c{min-height:52px;padding:3px;font-size:14px}.c i .tag{font-size:10px!important;margin:0}header{gap:8px;padding:8px 10px}.clock b{font-size:17px}.brand{font-size:17px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<div id="login">
+  <form class="lbox glass" id="lf">
+    <img src="bg.jpg" alt="Logo MAYBE E-SPORT">
+    <h1>MAYBE E-SPORT</h1>
+    <p>Masuk dengan username tim kamu</p>
+    <label for="u" class="hide">Username</label>
+    <input id="u" autocomplete="username" autocapitalize="none" placeholder="Username" required>
+    <button class="btn" type="submit" id="lb">Masuk</button>
+    <div id="lerr" role="alert"></div>
+  </form>
+</div>
+
+<div id="app" class="hide">
+  <header class="glass">
+    <img src="bg.jpg" alt="">
+    <div class="brand">MAYBE<small>E-SPORT</small></div>
+    <div class="clock"><b id="tm">--:--:--</b><span id="dt"></span></div>
+    <div class="user"><b id="un"></b><span class="role" id="ur"></span><br><button id="lo">Keluar</button></div>
+  </header>
+  <nav role="tablist" id="nav">
+    <button class="soft" role="tab" data-t="jadwal" aria-selected="true">Jadwal FT/SC</button>
+    <button class="soft" role="tab" data-t="info">Info Saluran</button>
+    <button class="soft" role="tab" data-t="kal">Kalender</button>
+    <button class="soft" role="tab" data-t="status">Status Tim</button>
+    <button class="soft" role="tab" data-t="profil">Profil</button>
+    <button class="soft hide" role="tab" data-t="admin" id="tabadmin">Panel Admin</button>
+    <button class="soft" role="tab" data-t="dev">Developer</button>
+  </nav>
+  <main>
+    <section class="glass" id="jadwal"></section>
+    <section class="glass hide" id="info">
+      <h2>Saluran &amp; Info MAYBE E-SPORT</h2>
+      <a class="card soft" href="https://whatsapp.com/channel/0029Vb9Nof64SpkJmEBxdw3S" target="_blank" rel="noopener">
+        <h3>Saluran WhatsApp MAYBE E-SPORT</h3>
+        <p class="note">Semua info tim ada di sini. Ketuk untuk membuka di WhatsApp.</p>
+      </a>
+    </section>
+    <section class="glass hide" id="kal"></section>
+    <section class="glass hide" id="status"></section>
+    <section class="glass hide" id="profil"></section>
+    <section class="glass hide" id="admin"></section>
+    <section class="glass hide" id="dev">
+      <h2>Developer</h2>
+      <div class="pcard"><div class="av big">F</div><div><h3 style="font-size:26px">Fannyawit</h3><span class="note">Developer web MAYBE E-SPORT</span></div></div>
+    </section>
+  </main>
+</div>
+
+<script>
+/* ===== PENGATURAN ===== */
+// Isi dengan URL Firebase Realtime Database agar status, komentar, dan panel admin
+// dipakai bersama semua member. Contoh: "https://nama-project-default-rtdb.firebaseio.com"
+// Kalau kosong, data hanya tersimpan di browser perangkat ini (mode uji coba).
+const FIREBASE_URL="https://maybe-e-sport-default-rtdb.asia-southeast1.firebasedatabase.app";
+const ADMINS=["Fanz","Elvaa"];
+const MEMBERS=["altap","paldan","yuha","ikhsan","danz","sefan","alif","agung","acong","Takz","riz"];
+const ZONA="Asia/Jakarta";
+
+const NAMA=["Minggu","Senin","Selasa","Rabu","Kamis","Jumat","Sabtu"];
+const FTH=[{t:"FT",j:"20:00 - 21:00",n:"FT mulai jam 20:00"}];
+const JADWAL={1:FTH,2:FTH,3:FTH,4:FTH,
+ 5:[{t:"CRG",j:"20:00 / 21:00 - 22:00",n:"CRG seminggu sekali. Kalau berhasil lolos CRG jam 20:00, malam Minggunya CRG lagi. Kalau tidak, malam Minggunya jam 22:00."}],
+ 6:[{t:"SCRIM",j:"20:00",n:"Scrim Champion Rush, 6 match"},{t:"FT",j:"20:00 - 22:00 / 23:00",n:"Jam main malam"}],
+ 0:[{t:"FT",j:"13:00 - 14:00",n:"FT siang"},{t:"FT",j:"20:00",n:"FT malam"}]};
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const wib=()=>new Date(new Date().toLocaleString("en-US",{timeZone:ZONA}));
+const nowTxt=()=>new Date().toLocaleString("id-ID",{timeZone:ZONA,dateStyle:"medium",timeStyle:"short"})+" WIB";
+const newId=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,5);
+let me=null,USERS={},POSTS={};
+
+/* ===== DATA (Firebase atau lokal) ===== */
+const DB={
+ async get(p){
+  if(FIREBASE_URL){const r=await fetch(FIREBASE_URL.replace(/\/$/,"")+p+".json");if(!r.ok)throw 0;return r.json()}
+  let o=JSON.parse(localStorage.getItem("maybe_db")||"{}");
+  for(const k of p.split("/").filter(Boolean)){if(o==null)return null;o=o[k]}
+  return o===undefined?null:o},
+ async set(p,v){
+  if(FIREBASE_URL){const r=await fetch(FIREBASE_URL.replace(/\/$/,"")+p+".json",{method:"PUT",body:JSON.stringify(v)});if(!r.ok)throw 0;return}
+  const root=JSON.parse(localStorage.getItem("maybe_db")||"{}"),ks=p.split("/").filter(Boolean);let o=root;
+  for(let i=0;i<ks.length-1;i++)o=o[ks[i]]=o[ks[i]]||{};
+  if(v===null)delete o[ks[ks.length-1]];else o[ks[ks.length-1]]=v;
+  localStorage.setItem("maybe_db",JSON.stringify(root))}
+};
+async function loadUsers(){
+ let u=await DB.get("/users");
+ if(!u){u={};[...ADMINS.map(n=>[n,"Admin"]),...MEMBERS.map(n=>[n,"Member"])].forEach(([n,r])=>u[n.toLowerCase()]={name:n,role:r,banned:false});await DB.set("/users",u)}
+ USERS=u;return u}
+async function loadPosts(){POSTS=(await DB.get("/posts"))||{}}
+
+/* ===== LOGIN ===== */
+$("#lf").onsubmit=async e=>{e.preventDefault();$("#lerr").textContent="";$("#lb").disabled=true;
+ try{const u=await loadUsers(),k=$("#u").value.trim().toLowerCase(),d=u[k];
+  if(!d)$("#lerr").textContent="Username tidak terdaftar. Cek lagi ejaannya.";
+  else if(d.banned)$("#lerr").textContent="Akun ini diblokir admin.";
+  else{me={name:d.name,role:ADMINS.includes(d.name)?"Admin":d.role};try{sessionStorage.setItem("maybe_user",k)}catch(_){}await masuk(true)}
+ }catch(_){$("#lerr").textContent="Tidak bisa terhubung ke server. Coba lagi."}
+ $("#lb").disabled=false};
+$("#lo").onclick=()=>{me=null;try{sessionStorage.removeItem("maybe_user")}catch(_){}
+ $("#app").classList.add("hide");$("#login").classList.remove("out","hide");$("#u").value=""};
+async function masuk(anim){
+ try{await loadPosts()}catch(_){}
+ $("#un").textContent=me.name;$("#ur").textContent=me.role;
+ $("#tabadmin").classList.toggle("hide",me.role!=="Admin");
+ renderJadwal();renderKal();renderAll();tab("jadwal");
+ const go=()=>{$("#login").classList.add("hide");$("#app").classList.remove("hide")};
+ if(anim){$("#login").classList.add("out");await new Promise(r=>setTimeout(r,350))}
+ go()}
+
+/* ===== TAB ===== */
+$("#nav").onclick=e=>{const b=e.target.closest("button");if(b)tab(b.dataset.t)};
+function tab(t){document.querySelectorAll("#nav button").forEach(b=>b.setAttribute("aria-selected",b.dataset.t===t));
+ ["jadwal","info","kal","status","profil","admin","dev"].forEach(s=>$("#"+s).classList.toggle("hide",s!==t));
+ if(t==="status"||t==="profil"||t==="admin")refresh()}
+
+/* ===== JAM ===== */
+function tick(){const d=new Date();
+ $("#tm").textContent=d.toLocaleTimeString("id-ID",{timeZone:ZONA,hour12:false}).replace(/\./g,":")+" WIB";
+ $("#dt").textContent=d.toLocaleDateString("id-ID",{timeZone:ZONA,weekday:"long",day:"numeric",month:"long",year:"numeric"})}
+setInterval(tick,1000);tick();
+
+/* ===== JADWAL & KALENDER ===== */
+function renderJadwal(){const hari=wib().getDay();
+ $("#jadwal").innerHTML="<h2>Jadwal FT / Scrim / CRG</h2>"+[1,2,3,4,5,6,0].map(d=>`
+  <div class="day soft${d===hari?" today":""}"><div><h3>${NAMA[d]}</h3>${d===hari?'<span class="now">Hari ini</span>':""}</div>
+  <div>${JADWAL[d].map(x=>`<div class="row"><span class="tag ${x.t}">${x.t==="SCRIM"?"Scrim":x.t}</span><b>${x.j}</b> <span class="note">${x.n}</span></div>`).join("")}</div></div>`).join("")+
+  '<p class="note">Semua jam mengikuti WIB.</p>'}
+let bulan=wib().getMonth(),tahun=wib().getFullYear();
+function renderKal(){const now=wib(),first=new Date(tahun,bulan,1),n=new Date(tahun,bulan+1,0).getDate();
+ let h=`<div class="calhead"><button class="soft" id="pv" aria-label="Bulan sebelumnya">&lt;</button><h2 style="margin:0">${first.toLocaleDateString("id-ID",{month:"long",year:"numeric"})}</h2><button class="soft" id="nx" aria-label="Bulan berikutnya">&gt;</button></div><div class="grid">`+
+  ["Min","Sen","Sel","Rab","Kam","Jum","Sab"].map(x=>`<div class="h">${x}</div>`).join("");
+ for(let i=0;i<first.getDay();i++)h+="<div></div>";
+ for(let d=1;d<=n;d++){const w=new Date(tahun,bulan,d).getDay(),t=d===now.getDate()&&bulan===now.getMonth()&&tahun===now.getFullYear();
+  h+=`<div class="c soft${t?" t":""}"><b>${d}</b>${JADWAL[w].map(x=>`<i><span class="tag ${x.t}" style="padding:0 5px;font-size:11px">${x.t==="SCRIM"?"SC":x.t}</span></i>`).join("")}</div>`}
+ $("#kal").innerHTML=h+`</div><p class="legend note"><span class="tag FT">FT</span><span class="tag SCRIM">SC = Scrim</span><span class="tag CRG">CRG</span> Tanggal kuning = hari ini (WIB)</p>`;
+ $("#pv").onclick=()=>{if(--bulan<0){bulan=11;tahun--}renderKal()};
+ $("#nx").onclick=()=>{if(++bulan>11){bulan=0;tahun++}renderKal()}}
+
+/* ===== STATUS, KOMENTAR, PROFIL ===== */
+const modeTxt=()=>FIREBASE_URL?"":'<p id="mode">Mode uji coba: data hanya tersimpan di perangkat ini.</p>';
+function postHTML(id,p){
+ const cs=Object.entries(p.c||{}).sort();const can=me.role==="Admin"||p.u===me.name;
+ return `<div class="post soft" data-id="${id}"><div class="ph"><div class="av">${esc(p.u[0].toUpperCase())}</div><div><b>${esc(p.u)}</b><small>${esc(p.w)}</small></div>${can?'<button class="x" data-a="dp">Hapus</button>':""}</div>
+ <div class="px">${esc(p.x)}</div>
+ ${cs.map(([cid,c])=>`<div class="cm" data-cid="${cid}"><b>${esc(c.u)}</b> ${esc(c.x)} <small>${esc(c.w)}</small>${(me.role==="Admin"||c.u===me.name)?'<button class="x" data-a="dc">Hapus</button>':""}</div>`).join("")}
+ <div class="cf"><input maxlength="200" placeholder="Tulis komentar" aria-label="Komentar"><button class="btn sm" data-a="kom">Kirim</button></div></div>`}
+function list(filter){const a=Object.entries(POSTS).filter(([,p])=>p&&p.u&&(!filter||p.u===me.name)).sort((a,b)=>b[0].localeCompare(a[0]));
+ return a.length?a.map(([i,p])=>postHTML(i,p)).join(""):'<p class="note" style="margin-top:14px">Belum ada status.</p>'}
+function renderAll(){renderStatus();renderProfil();renderAdmin()}
+function renderStatus(){$("#status").innerHTML="<h2>Status Tim</h2>"+modeTxt()+list(false)}
+function renderProfil(){$("#profil").innerHTML=`<div class="pcard"><div class="av big">${esc(me.name[0].toUpperCase())}</div><div><h2 style="margin:0">${esc(me.name)}</h2><span class="note">${me.role} MAYBE E-SPORT</span></div></div>
+ ${modeTxt()}<label for="st" class="note">Tulis status</label>
+ <textarea id="st" rows="3" maxlength="280" placeholder="Apa kabar tim hari ini?"></textarea>
+ <p style="margin-top:10px"><button class="btn" data-a="pk">Posting status</button></p>${list(true)}`}
+function renderAdmin(){if(me.role!=="Admin")return;
+ $("#admin").innerHTML=`<h2>Panel Admin</h2>${modeTxt()}
+ <p class="note">Tambah username baru</p>
+ <div class="addf"><input id="nu" maxlength="20" placeholder="huruf kecil, angka, atau _" autocapitalize="none"><button class="btn" data-a="add">Tambah</button></div><p id="aerr" class="note" role="alert"></p>
+ <p class="note" style="margin-top:10px">Daftar akun</p>`+
+ Object.entries(USERS).sort((a,b)=>a[0].localeCompare(b[0])).map(([k,u])=>{const adm=ADMINS.includes(u.name);
+  return `<div class="urow soft"><b>${esc(u.name)}</b><span class="badge">${adm?"Admin":"Member"}</span>${u.banned?'<span class="ban">Diblokir</span>':""}
+  <button class="btn sm ${u.banned?"":"red"}" data-a="ban" data-k="${esc(k)}" ${adm?"disabled":""}>${u.banned?"Buka blokir":"Blokir"}</button></div>`}).join("")}
+async function refresh(){try{await Promise.all([loadPosts(),me.role==="Admin"?loadUsers():0]);renderAll()}catch(_){}}
+setInterval(()=>{const a=document.activeElement;if(me&&FIREBASE_URL&&!(a&&/INPUT|TEXTAREA/.test(a.tagName))&&!document.hidden)refresh()},20000);
+
+document.addEventListener("click",async e=>{const b=e.target.closest("[data-a]");if(!b||!me)return;const a=b.dataset.a;
+ const box=b.closest(".post"),id=box&&box.dataset.id;b.disabled=true;
+ try{
+  if(a==="pk"){const v=$("#st").value.trim();if(v)await DB.set("/posts/"+newId(),{u:me.name,x:v,w:nowTxt()})}
+  else if(a==="kom"){const i=box.querySelector("input"),v=i.value.trim();if(v)await DB.set(`/posts/${id}/c/${newId()}`,{u:me.name,x:v,w:nowTxt()})}
+  else if(a==="dp"){if(confirm("Hapus status ini?"))await DB.set("/posts/"+id,null)}
+  else if(a==="dc"){await DB.set(`/posts/${id}/c/${b.closest(".cm").dataset.cid}`,null)}
+  else if(a==="ban"&&me.role==="Admin"){const u=USERS[b.dataset.k];await DB.set(`/users/${b.dataset.k}/banned`,!u.banned)}
+  else if(a==="add"&&me.role==="Admin"){const n=$("#nu").value.trim(),k=n.toLowerCase();
+   if(!/^[a-z0-9_]{2,20}$/i.test(n)){$("#aerr").textContent="Username 2-20 karakter: huruf, angka, atau _ saja.";b.disabled=false;return}
+   await loadUsers();if(USERS[k]){$("#aerr").textContent="Username sudah ada.";b.disabled=false;return}
+   await DB.set("/users/"+k,{name:n,role:"Member",banned:false})}
+  await refresh()
+ }catch(_){alert("Gagal terhubung ke server. Coba lagi.")}
+ b.disabled=false});
+
+(async()=>{try{const s=sessionStorage.getItem("maybe_user");if(s){const u=await loadUsers(),d=u[s];
+ if(d&&!d.banned){me={name:d.name,role:ADMINS.includes(d.name)?"Admin":d.role};await masuk(false)}}}catch(_){}})();
+</script>
+</body>
+</html>
